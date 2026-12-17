@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .lv button[aria-pressed=true]{background:var(--sun);color:#3a2a00}
 .lv small{display:block;font-weight:700;font-size:13px;opacity:.75;line-height:1}
 .stat{display:flex;align-items:center;gap:14px;margin:18px 0 10px}
-.stat .big{font:800 34px/1 "Baloo 2";color:var(--sky)}
+.stat .big{font:800 34px/1 "Baloo 2",Nunito,system-ui,sans-serif;color:var(--sky)}
 .stat .rk{font-weight:800}
 .bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));border-radius:9px;transition:width .5s}
@@ -77,7 +77,7 @@ h2.sec{font-size:28px;margin:26px 0 4px}
 .streak span{background:var(--bg);border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px}
 .cal{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px}
 .cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.cal .hd b{font:800 22px/1 "Baloo 2"}
+.cal .hd b{font:800 22px/1 "Baloo 2",Nunito,system-ui,sans-serif}
 .cal .hd button{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
 .cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal .w{font-size:13px;font-weight:800;color:var(--mut)}
@@ -93,6 +93,12 @@ h2.sec{font-size:28px;margin:26px 0 4px}
 .sc .st{margin-top:3px;color:var(--sun);letter-spacing:2px;font-size:15px}
 .sc[disabled]{opacity:.5;cursor:not-allowed}
 .sc[disabled] .ic{background:#8a99b0!important}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.gm{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;min-height:84px}
+.gm .gi{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.gm .gi svg{width:30px;height:30px}
+.gm b{display:block;font-size:17px;line-height:1.2}.gm span{display:block;color:var(--mut);font-size:14px;line-height:1.3}
+.gm .st{color:var(--sun);letter-spacing:2px;white-space:nowrap}
 .note{color:var(--mut);font-size:14px;text-align:center;padding:0 0 30px}
 </style>
 <div class="hero">
@@ -125,10 +131,12 @@ h2.sec{font-size:28px;margin:26px 0 4px}
 <div class="stat"><div class="big" id="sStars">0</div><div style="flex:1"><div class="rk" id="sRank">Sementinha</div><div class="bar"><i id="sBar" style="width:0"></i></div></div></div>
 <div class="today" id="today"></div>
 <div class="acts">
-<button class="btn c" id="bFlash"><svg class="ico" viewBox="0 0 64 64"><path d="M36 4L12 36h18l-4 24 24-32H32z"/></svg>Desafio relâmpago</button>
 <button class="btn g" id="bTheme"><svg class="ico" viewBox="0 0 64 64"><path d="M24 48V12l30-6v36"/><circle cx="16" cy="48" r="8"/><circle cx="46" cy="42" r="8"/></svg>Música do app</button>
 <button class="btn g" id="bInst"><svg class="ico" viewBox="0 0 64 64"><rect x="16" y="4" width="32" height="56" rx="6"/><path d="M32 18v20M24 30l8 8 8-8"/></svg>Instalar no celular</button>
 </div>
+<h2 class="sec">Joguinhos</h2>
+<p class="sub">Todos seguem o nível escolhido lá em cima: Criança ou Adolescente.</p>
+<div class="games" id="games"></div>
 <h2 class="sec">Meu calendário com Jesus</h2>
 <p class="sub">O devocional e o quiz valem na data do dia. Os dias com estrela são os dias em que você fez. Toque num dia para ver o que foi feito.</p>
 <div class="cal" id="cal"></div>
@@ -188,7 +196,7 @@ summary{font-weight:800;cursor:pointer;min-height:30px}
 .qh .rb{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .qtag{display:inline-block;background:var(--sky);color:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
 .qn{color:var(--mut);font-weight:800;margin:10px 0 4px}
-.qq{font:800 clamp(24px,6vw,32px)/1.15 "Baloo 2";margin:0 0 18px}
+.qq{font:800 clamp(24px,6vw,32px)/1.15 "Baloo 2",Nunito,system-ui,sans-serif;margin:0 0 18px;white-space:pre-line}
 .opts{display:grid;gap:12px}
 .op{text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 16px;min-height:60px;font-weight:800;font-size:18px;display:flex;align-items:center;gap:12px}
 .op i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:15px}
@@ -198,7 +206,7 @@ summary{font-weight:800;cursor:pointer;min-height:30px}
 .op.no i{background:var(--coral);color:#fff}
 .op:disabled{cursor:default}
 .fb{margin:16px 0;padding:14px 16px;border-radius:18px;font-weight:700}
-.fb b{display:block;font:800 22px/1.1 "Baloo 2";margin-bottom:4px}
+.fb b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,system-ui,sans-serif;margin-bottom:4px}
 .fb.ok{background:light-dark(#e2f7ea,#123d27)}.fb.ok b{color:var(--ok)}
 .fb.no{background:light-dark(#ffe6ea,#4a1a22)}.fb.no b{color:var(--coral)}
 #qNext{width:100%;min-height:60px;font-size:19px;margin-bottom:40px}
@@ -211,6 +219,34 @@ summary{font-weight:800;cursor:pointer;min-height:30px}
 <div class="opts" id="qO"></div>
 <div id="qF"></div>
 <button class="btn" id="qNext" hidden>Próxima</button>
+</div>
+</section>
+
+<section id="game" hidden>
+<style>
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{aspect-ratio:3/4;border-radius:14px;border:3px solid var(--line);background:var(--sky);color:#fff;display:grid;place-items:center;font:800 30px "Baloo 2",Nunito,system-ui,sans-serif;overflow:hidden;padding:0}
+.mc.up{background:var(--card);color:var(--ink)}
+.mc.up svg{width:100%;height:100%;display:block}
+.mc .tx{font:800 13px/1.15 Nunito;padding:4px;text-align:center}
+.mc.ok{border-color:var(--ok)}
+.ord{display:grid;gap:10px}
+.oi{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px;font-weight:800;font-size:17px;min-height:64px}
+.oi .th{flex:none;width:80px;height:52px;border-radius:10px;overflow:hidden}
+.oi .th svg{width:100%;height:100%;display:block}
+.oi .nb{flex:none;width:36px;height:36px;border-radius:50%;background:var(--line);display:grid;place-items:center}
+.oi.sel .nb{background:var(--sky);color:#fff}
+.oi.ok{border-color:var(--ok)}.oi.no{border-color:var(--coral)}
+#gNext{width:100%;min-height:60px;font-size:19px;margin:14px 0 40px}
+</style>
+<div class="wrap">
+<div class="qh"><button class="rb" id="gBack" aria-label="Sair do jogo" style="background:var(--card);color:var(--ink);border:2px solid var(--line)"><svg class="ico" viewBox="0 0 64 64"><path d="M16 16l32 32M48 16L16 48"/></svg></button><div class="bar"><i id="gBar"></i></div></div>
+<span class="qtag" id="gTag"></span>
+<p class="qn" id="gSub"></p>
+<h2 class="qq" id="gT"></h2>
+<div id="gBody"></div>
+<div id="gF"></div>
+<button class="btn" id="gNext" hidden>Próxima</button>
 </div>
 </section>
 
@@ -1111,7 +1147,7 @@ if(!st.days||typeof st.days!=='object')st.days={};
 const dayNum=()=>Object.keys(st.days).filter(k=>k<today()&&st.days[k].some(e=>e.y!=null)).length;
 const planned=()=>dayNum()%Y.length;
 function streak(){const d=new Date();if(!(st.days[dk(d)]||[]).length)d.setDate(d.getDate()-1);let n=0;while((st.days[dk(d)]||[]).length){n++;d.setDate(d.getDate()-1)}return n}
-function record(i,sc,n,y){const t=today(),now=new Date();(st.days[t]=st.days[t]||[]).push({i,sc,n,y,lv:st.lv,h:p2(now.getHours())+':'+p2(now.getMinutes())});save()}
+function record(i,sc,n,y,g){const t=today(),now=new Date();(st.days[t]=st.days[t]||[]).push({i,sc,n,y,g,lv:st.lv,h:p2(now.getHours())+':'+p2(now.getMinutes())});save()}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- som ---------- */
@@ -1146,7 +1182,7 @@ $('#sRank').textContent=rk+' · '+tot+' de '+max+' estrelas';
 $('#sBar').style.width=(tot/max*100)+'%';
 $('#list').innerHTML=S.map((s,i)=>{const u=unlocked(i),n=p[i]||0;
 return '<button class="sc" data-i="'+i+'"'+(u?'':' disabled aria-label="'+s.t+' (bloqueada)"')+'><span class="th" style="border-color:'+s.c+'">'+scene(i)+'<span class="n">'+(i+1)+'</span>'+(u?'':'<span class="lock"><svg class="ico" viewBox="0 0 64 64" style="stroke-width:4;width:26px;height:26px"><rect x="14" y="28" width="36" height="28" rx="4"/><path d="M22 28v-8a10 10 0 0120 0v8"/></svg></span>')+'</span><span style="flex:1"><b>'+s.t+'</b><span>'+s.pl+'</span><span class="st">'+'★'.repeat(n)+'<span style="color:var(--line)">'+'★'.repeat(3-n)+'</span></span></span></button>'}).join('');
-renderToday();renderCal();
+renderToday();renderCal();renderGames();
 }
 function renderToday(){const n=planned(),y=Y[n],d=new Date(),t=st.days[today()]||[];
 const mine=t.filter(e=>e.y===n);const last=mine[mine.length-1];const sk=streak(),ano=Math.floor(dayNum()/Y.length)+1;
@@ -1164,7 +1200,7 @@ for(let k=0;k<first;k++)g+='<div></div>';
 for(let d=1;d<=len;d++){const key=y+'-'+p2(m+1)+'-'+p2(d),on=(st.days[key]||[]).length;
 g+='<button class="d'+(on?' on':'')+(key===tk?' hj':'')+(key===calSel?' sel':'')+'" data-k="'+key+'" aria-label="'+d+(on?', feito':'')+'">'+d+'</button>'}
 g+='</div>';
-if(calSel){const e=st.days[calSel]||[];g+='<div class="det"><b>'+up(fmt(fromKey(calSel)))+'</b>'+(e.length?e.map(x=>'<p>'+x.h+' · '+(x.y!=null?'Dia '+(x.y+1)+': '+Y[x.y][0]:x.i<0?'Desafio relâmpago':S[x.i].t)+' · '+x.sc+' de '+x.n+' ('+(x.lv==='t'?'Adolescente':'Criança')+')</p>').join(''):'<p>Nenhum quiz feito neste dia.</p>')+'</div>'}
+if(calSel){const e=st.days[calSel]||[];g+='<div class="det"><b>'+up(fmt(fromKey(calSel)))+'</b>'+(e.length?e.map(x=>'<p>'+x.h+' · '+(x.g?x.g:x.y!=null?'Dia '+(x.y+1)+': '+Y[x.y][0]:x.i<0?'Desafio relâmpago':S[x.i].t)+' · '+x.sc+' de '+x.n+' ('+(x.lv==='t'?'Adolescente':'Criança')+')</p>').join(''):'<p>Nenhum quiz feito neste dia.</p>')+'</div>'}
 $('#cal').innerHTML=g;
 $('#cPrev').onclick=()=>{calM=new Date(y,m-1,1);renderCal()};
 $('#cNext').onclick=()=>{calM=new Date(y,m+1,1);renderCal()};
@@ -1212,8 +1248,57 @@ function mk(row,si){const e=row[row.length-1],c=row[1],w=row.slice(2,-1);return 
 function startQuiz(i){mode='story';cur=i;const s=S[i];
 Q=st.lv==='k'?s.k.map(r=>mk(r,i)):[...s.q.map(r=>mk(r,i)),mk(s.k[Math.floor(Math.random()*3)],i)];
 qi=0;score=0;show('quiz');renderQ()}
-function startFlash(){mode='flash';const pool=[];S.forEach((s,i)=>{if(unlocked(i)){(st.lv==='k'?s.k:s.q.concat(s.k)).forEach(r=>pool.push(mk(r,i)))}});
-Q=shuf(pool).slice(0,10);qi=0;score=0;show('quiz');renderQ()}
+/* ---------- joguinhos ---------- */
+const GI={bolt:'<path d="M36 4L12 36h18l-4 24 24-32H32z"/>',pin:'<path d="M32 58S12 38 12 24a20 20 0 0140 0c0 14-20 34-20 34z"/><circle cx="32" cy="24" r="7"/>',vf:'<path d="M8 34l12 12 20-26"/><path d="M42 30l14 14M56 30L42 44"/>',grid:'<rect x="8" y="8" width="20" height="20" rx="3"/><rect x="36" y="8" width="20" height="20" rx="3"/><rect x="8" y="36" width="20" height="20" rx="3"/><rect x="36" y="36" width="20" height="20" rx="3"/>',steps:'<path d="M6 52h16V40h16V28h16V16h6"/>'};
+const GAMES=[{id:'flash',t:'Desafio relâmpago',d:'Perguntas sorteadas de todas as histórias',c:'#ff5a6e',ic:'bolt'},{id:'onde',t:'Onde aconteceu?',d:'Descubra o lugar de cada história',c:'#2a9d8f',ic:'pin'},{id:'vf',t:'Verdadeiro ou falso',d:'A resposta está certa ou errada?',c:'#7b61ff',ic:'vf'},{id:'mem',t:'Jogo da memória',d:'Ache o par: gravura e nome',c:'#f08a1c',ic:'grid'},{id:'ord',t:'Linha do tempo',d:'O que aconteceu primeiro?',c:'#1f8ad1',ic:'steps'}];
+const GN=id=>GAMES.find(g=>g.id===id);
+if(!st.gb||typeof st.gb!=='object')st.gb={};
+function renderGames(){$('#games').innerHTML=GAMES.map(g=>{const b=st.gb[g.id+st.lv]||0;return '<button class="gm" data-g="'+g.id+'"><span class="gi" style="background:'+g.c+'"><svg class="ico" viewBox="0 0 64 64">'+GI[g.ic]+'</svg></span><span style="flex:1"><b>'+g.t+'</b><span>'+g.d+'</span><span class="st">'+'★'.repeat(b)+'<span style="color:var(--line)">'+'★'.repeat(3-b)+'</span></span></span></button>'}).join('')}
+const kid=()=>st.lv==='k';
+function yRow(r,n,kidCut){const o=kidCut&&r.length>4?r.slice(1,4):r.slice(1);return {q:r[0],c:r[1],o:shuf(o),e:'Está em '+Y[n][1]+'.',tag:'Dia '+(n+1)+': '+Y[n][0]}}
+function allRows(){const pool=[];S.forEach((s,i)=>{(kid()?s.k:s.q.concat(s.k)).forEach(r=>pool.push(mk(r,i)))});
+Y.forEach((y,n)=>{pool.push(yRow(y[5],n),yRow(y[6],n));if(!kid())pool.push(yRow(y[7],n))});return pool}
+let gameId='flash';
+function chooseFlash(){openOv('<h3>Desafio relâmpago</h3><p>Nível: <b>'+(kid()?'Criança':'Adolescente')+'</b>. Quantas perguntas?</p><div class="row"><button class="btn c" data-fn="10">10 perguntas</button><button class="btn y" data-fn="20">20 perguntas</button><button class="btn" data-fn="30">30 perguntas</button><button class="btn g" data-x>Cancelar</button></div>')}
+function startFlash(n){mode='game';gameId='flash';Q=shuf(allRows()).slice(0,n||10);qi=0;score=0;show('quiz');renderQ()}
+const PLC=['Nazaré','Belém','Belém','Jerusalém','Rio Jordão','Deserto da Judeia','Caná','Mar da Galileia','Monte na Galileia','Cafarnaum','Mar da Galileia','Mar da Galileia','Perto de Betsaida','Mar da Galileia','Samaria','Jerusalém','Jerusalém','Entre Samaria e Galileia',null,'Jericó','Jericó',null,null,null,null,'Betânia','Jerusalém','Jerusalém','Monte das Oliveiras','Gólgota','Jerusalém','Estrada de Emaús','Mar da Galileia','Monte das Oliveiras'];
+function startOnde(){mode='game';gameId='onde';const keys=[...new Set(PLC.filter(Boolean))],ids=shuf(S.map((s,i)=>i).filter(i=>PLC[i])).slice(0,10);
+Q=ids.map(i=>{const c=PLC[i],w=shuf(keys.filter(k=>k!==c)).slice(0,kid()?2:3);return {q:'Onde aconteceu esta história?\n'+S[i].t,c,o:shuf([c,...w]),e:'Está em '+S[i].r+'.',tag:'Onde aconteceu?'}});
+qi=0;score=0;show('quiz');renderQ()}
+function startVF(){mode='game';gameId='vf';Q=shuf(allRows()).slice(0,10).map(x=>{const t=Math.random()<.5,w=x.o.filter(o=>o!==x.c),shown=t?x.c:w[Math.floor(Math.random()*w.length)];
+return {q:x.q+'\nResposta: '+shown,c:t?'Verdadeiro':'Falso',o:['Verdadeiro','Falso'],e:'A resposta certa é: '+x.c+'. '+x.e,tag:'Verdadeiro ou falso'}});qi=0;score=0;show('quiz');renderQ()}
+function gHead(tag,sub,t){$('#gTag').textContent=tag;$('#gTag').style.background=GN(gameId).c;$('#gSub').textContent=sub;$('#gT').textContent=t;$('#gF').innerHTML='';$('#gNext').hidden=true}
+/* memória */
+let M={};
+function startMem(){gameId='mem';const n=kid()?4:6,ids=shuf(S.map((s,i)=>i)).slice(0,n);
+M={cards:shuf(ids.flatMap(i=>[{i,k:'p'},{i,k:'t'}])),open:[],done:0,moves:0,n,lock:false};
+show('game');gHead('Jogo da memória','Ache os '+n+' pares: a gravura e o nome da história.','Toque nas cartas');$('#gBar').style.width='0%';drawMem()}
+function drawMem(){$('#gBody').innerHTML='<div class="mem">'+M.cards.map((c,j)=>{const up=c.ok||M.open.includes(j);return '<button class="mc'+(up?' up':'')+(c.ok?' ok':'')+'" data-m="'+j+'" aria-label="Carta '+(j+1)+'">'+(up?(c.k==='p'?scene(c.i):'<span class="tx">'+S[c.i].t+'</span>'):'?')+'</button>'}).join('')+'</div>';$('#gSub').textContent='Jogadas: '+M.moves+' · Pares achados: '+M.done+' de '+M.n}
+function flipMem(j){const c=M.cards[j];if(M.lock||c.ok||M.open.includes(j))return;M.open.push(j);if(st.mus&&A())tone(N(76),A().currentTime,.12,'triangle',.12);
+if(M.open.length===2){M.moves++;const[a,b]=M.open.map(x=>M.cards[x]);
+if(a.i===b.i){a.ok=b.ok=true;M.open=[];M.done++;sOk();$('#gBar').style.width=(M.done/M.n*100)+'%';drawMem();if(M.done===M.n)setTimeout(()=>{const lim=kid()?[6,9]:[9,13],s=M.moves<=lim[0]?3:M.moves<=lim[1]?2:1;gameEnd(s,M.n,M.n,'Você achou todos os pares em '+M.moves+' jogadas.')},700);return}
+M.lock=true;drawMem();setTimeout(()=>{M.open=[];M.lock=false;drawMem()},900);return}
+drawMem()}
+/* linha do tempo */
+let O={};
+const ORDP=[0,1,2,3,4,5,6,26,27,28,29,30,31,32,33],MIN=[7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25];
+const rk=i=>i>=7&&i<=25?15:i;
+function startOrd(){gameId='ord';O={r:0,ok:0,R:5};show('game');roundOrd()}
+function roundOrd(){const k=kid()?3:4;let pool=shuf(ORDP).slice(0,k-1);pool.push(MIN[Math.floor(Math.random()*MIN.length)]);pool=shuf(pool).slice(0,k);
+O.items=pool;O.pick=[];gHead('Linha do tempo','Rodada '+(O.r+1)+' de '+O.R,'Toque na ordem: o que aconteceu primeiro?');$('#gBar').style.width=(O.r/O.R*100)+'%';drawOrd()}
+function drawOrd(done){const right=[...O.items].sort((a,b)=>rk(a)-rk(b));$('#gBody').innerHTML='<div class="ord">'+O.items.map(i=>{const p=O.pick.indexOf(i);let cl='oi'+(p>=0?' sel':'');if(done)cl+=right.indexOf(i)===p?' ok':' no';return '<button class="'+cl+'" data-o="'+i+'"><span class="nb">'+(p>=0?p+1:'')+'</span><span class="th">'+scene(i)+'</span><span></span></button>'}).join('')+'</div>';
+$('#gBody').querySelectorAll('.oi').forEach(b=>b.lastChild.textContent=S[+b.dataset.o].t)}
+function pickOrd(i){if(O.pick.length===O.items.length)return;const p=O.pick.indexOf(i);if(p>=0){O.pick.splice(p,1);drawOrd();return}O.pick.push(i);
+if(O.pick.length<O.items.length){drawOrd();return}
+const right=[...O.items].sort((a,b)=>rk(a)-rk(b)),good=right.every((x,j)=>O.pick[j]===x);if(good)O.ok++;drawOrd(true);good?sOk():sNo();
+const f=document.createElement('div');f.className='fb '+(good?'ok':'no');const b=document.createElement('b');b.textContent=good?'Ordem certinha!':'Quase! A ordem certa é:';f.append(b,document.createTextNode(right.map((x,j)=>(j+1)+'. '+S[x].t).join('  ')));$('#gF').append(f);
+$('#gNext').textContent=O.r<O.R-1?'Próxima rodada':'Ver resultado';$('#gNext').hidden=false}
+function nextOrd(){O.r++;if(O.r<O.R){roundOrd();window.scrollTo(0,0)}else{const s=O.ok>=5?3:O.ok>=3?2:O.ok>=1?1:0;gameEnd(s,O.ok,O.R,'Você acertou '+O.ok+' de '+O.R+' rodadas.')}}
+function gameEnd(stars,sc,n,msg){const g=GN(gameId),key=gameId+st.lv,old=st.gb[key]||0;if(stars>old)st.gb[key]=stars;record(-3,sc,n,undefined,g.t);save();
+$('#rS').innerHTML=[0,1,2].map(k=>STAR(k<stars)).join('');$('#rT').textContent=['Vamos de novo?','Bom começo!','Muito bem!','Perfeito!'][stars];
+$('#rP').textContent=msg+(stars>old?' Novo recorde!':'')+' Valeu para hoje, '+fmt(new Date())+'.';
+$('#rB').innerHTML='<button class="btn c" data-a="gagain">Jogar de novo</button><button class="btn g" data-a="home">Voltar ao início</button>';show('result');stars>0?sWin():sNo()}
+function startGame(id){({flash:chooseFlash,onde:startOnde,vf:startVF,mem:startMem,ord:startOrd})[id]()}
 function renderQ(){const x=Q[qi];
 $('#qBar').style.width=(qi/Q.length*100)+'%';
 if(x.tag){$('#qTag').textContent=x.tag;$('#qTag').style.background='#2f80e4'}else{$('#qTag').textContent=S[x.si].t;$('#qTag').style.background=S[x.si].c}
@@ -1248,10 +1333,7 @@ title=['Vamos tentar de novo?','Bom começo!','Muito bem!','Perfeito!'][stars];
 msg='Você acertou '+score+' de '+n+'.'+(stars>=1&&cur<S.length-1&&old<1?' A próxima história foi liberada!':'')+(stars===0?' Releia a história e tente outra vez.':'')+(daily&&!wasDone?' Devocional de hoje concluído! Você está há '+streak()+(streak()===1?' dia seguido':' dias seguidos')+' com Jesus.':'')+' Este quiz valeu para hoje, '+fmt(new Date())+'.';
 if(stars>=1&&cur<S.length-1)btns+='<button class="btn c" data-a="next">Próxima história</button>';
 btns+='<button class="btn y" data-a="again">Jogar de novo</button><button class="btn g" data-a="read">Reler a história</button>';
-}else{const n=Q.length;stars=score>=n?3:score>=n*.7?2:score>=n*.4?1:0;
-record(-1,score,n);const nb=score>(st.best[st.lv]||0);if(nb){st.best[st.lv]=score;save()}
-title=score+' de '+n+'!';msg=(nb?'Novo recorde! ':'Seu recorde: '+st.best[st.lv]+' de 10. ')+'Este desafio valeu para hoje, '+fmt(new Date())+'.';
-btns='<button class="btn c" data-a="flash">Outro desafio</button>';}
+}else{const n=Q.length,s=score>=n?3:score>=n*.7?2:score>=n*.4?1:0;gameEnd(s,score,n,'Você acertou '+score+' de '+n+'.');return}
 btns+='<button class="btn g" data-a="home">Voltar ao início</button>';
 $('#rS').innerHTML=[0,1,2].map(k=>STAR(k<stars)).join('');
 $('#rT').textContent=title;$('#rP').textContent=msg;$('#rB').innerHTML=btns;
@@ -1266,6 +1348,7 @@ function settings(){openOv('<h3>Ajustes</h3><div class="row"><button class="btn 
 $('#ov').addEventListener('click',e=>{const t=e.target;
 if(t===$('#ov')||t.closest('[data-x]'))closeOv();
 else if(t.closest('#oInst')&&window.__ip){window.__ip.prompt();window.__ip.userChoice.finally(()=>{window.__ip=null;closeOv()})}
+else if(t.closest('[data-fn]')){const n=+t.closest('[data-fn]').dataset.fn;closeOv();startFlash(n)}
 else if(t.closest('#oMus')){togMus();settings()}
 else if(t.closest('#oAll')){st.all=!st.all;save();renderHome();settings()}
 else if(t.closest('#oRes')){if(t.dataset.sure){st.p[st.lv]={};save();renderHome();closeOv()}else{t.dataset.sure=1;t.textContent='Toque de novo para confirmar'}}
@@ -1279,7 +1362,10 @@ $('#bSet').onclick=settings;$('#bInst').onclick=instHelp;
 $('#bTheme').onclick=()=>{if(!st.mus){st.mus=true;save();paintMus()}tune(THEME,150,1)};
 $('#cal').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){calSel=calSel===b.dataset.k?null:b.dataset.k;renderCal()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#home').hidden)renderHome()});
-$('#bFlash').onclick=startFlash;
+$('#games').onclick=e=>{const b=e.target.closest('.gm');if(b)startGame(b.dataset.g)};
+$('#gBody').onclick=e=>{const m=e.target.closest('.mc');if(m)return flipMem(+m.dataset.m);const o=e.target.closest('.oi');if(o)pickOrd(+o.dataset.o)};
+$('#gNext').onclick=nextOrd;
+$('#gBack').onclick=()=>{renderHome();show('home')};
 $('#list').onclick=e=>{const b=e.target.closest('.sc');if(b&&!b.disabled)openStory(+b.dataset.i)};
 $('#sBack').onclick=()=>{renderHome();show('home')};
 $('#sPlay').onclick=()=>{if(!st.mus){st.mus=true;save();paintMus()}playSong()};
@@ -1288,7 +1374,7 @@ $('#qO').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled)answer(+b
 $('#qNext').onclick=()=>{qi++;qi<Q.length?(renderQ(),window.scrollTo(0,0)):finish()};
 $('#qBack').onclick=()=>{mode==='day'?openDay(curDay):mode==='story'?openStory(cur):(renderHome(),show('home'))};
 $('#rB').onclick=e=>{const a=(e.target.closest('[data-a]')||{}).dataset;if(!a)return;
-({next:()=>openStory(cur+1),again:()=>startQuiz(cur),read:()=>openStory(cur),flash:startFlash,dagain:()=>startDay(curDay),dread:()=>openDay(curDay),home:()=>{renderHome();show('home')}})[a.a]?.()};
+({next:()=>openStory(cur+1),again:()=>startQuiz(cur),read:()=>openStory(cur),gagain:()=>startGame(gameId),dagain:()=>startDay(curDay),dread:()=>openDay(curDay),home:()=>{renderHome();show('home')}})[a.a]?.()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 paintMus();renderHome();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__ip=e;$('#bInst').classList.remove('g');$('#bInst').classList.add('y')});
